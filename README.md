@@ -29,5 +29,26 @@ Aplicação web e ecossistema de dados semânticos (**OWL / RDF / SPARQL**) para
 
 ### 1. Executar a aplicação web
 Na raiz do repositório, inicie um servidor HTTP local:
-```bash
-python3 -m http.server 8000
+
+    python3 -m http.server 8000
+
+Acesse no navegador: `http://localhost:8000/` (redireciona automaticamente para `http://localhost:8000/site/`).
+
+### 2. Validar a ontologia e executar as 6 consultas SPARQL
+Instale a biblioteca `rdflib` (no Ubuntu/Debian: `sudo apt install -y python3-rdflib`, ou via `pip install rdflib`) e execute na raiz do repositório:
+
+    python3 consultas/executar_consultas.py
+
+O script valida sintaticamente `ontologia/ontologia.ttl`, gera `ontologia/ontologia.owl` (RDF/XML), carrega o grafo completo com `ontologia/dados.ttl`, executa as 6 consultas SPARQL e salva as evidências em `consultas/resultados/`.
+
+## Proveniência, Links Externos e Licença
+- **Fonte dos dados:** Dados inteiramente fictícios baseados nos modelos HTML/CSS fornecidos na disciplina de Web Semântica e Linked Open Data (UFRRJ). Nenhum dado pessoal sensível ou privado de terceiros foi publicado.
+- **Integração LOD:** Os recursos de áreas de conhecimento e cursos são vinculados a recursos externos no **Wikidata** e na **DBpedia** por meio de `skos:exactMatch`, `skos:relatedMatch` e `rdfs:seeAlso` (sem uso indevido de `owl:sameAs`).
+- **Licença de reutilização:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- **Última atualização:** 2026-04-06.
+
+## Declaração de Uso de Ferramentas de Inteligência Artificial
+- **Ferramenta e finalidade:** Foi utilizado o modelo de linguagem **Gemini** de forma auxiliar para tirar dúvidas de sintaxe (Turtle/OWL e SPARQL), acelerar a escrita da lógica de renderização em JavaScript e apoiar a revisão textual da documentação.
+- **Síntese dos pedidos:** Consultas pontuais sobre estruturação dinâmica de páginas a partir de JSON, boas práticas de reutilização de vocabulários (FOAF, W3C ORG, SKOS, Dublin Core, Schema.org e BIBO), ajustes em consultas SPARQL e automação da execução local com `rdflib`.
+- **Partes com apoio de IA:** Auxílio na implementação da lógica JavaScript (`site/js/`), revisão da serialização Turtle (`ontologia/`), apoio no script de testes (`consultas/executar_consultas.py`) e revisão da documentação em Markdown.
+- **Verificação e validação:** Todos os artefatos foram revisados, adaptados e testados pelo grupo em ambiente local e no GitHub Pages — incluindo validação sintática do grafo completo via `rdflib` (424 triplas), conferência dos resultados das seis consultas SPARQL frente aos perfis publicados e checagem manual das URIs e links externos.
