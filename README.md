@@ -45,7 +45,7 @@ O script valida sintaticamente `ontologia/ontologia.ttl`, gera `ontologia/ontolo
 - **Fonte dos dados:** Dados inteiramente fictícios baseados nos modelos HTML/CSS fornecidos na disciplina de Web Semântica e Linked Open Data (UFRRJ). Nenhum dado pessoal sensível ou privado de terceiros foi publicado.
 - **Integração LOD:** Os recursos de áreas de conhecimento e cursos são vinculados a recursos externos no **Wikidata** e na **DBpedia** por meio de `skos:exactMatch`, `skos:relatedMatch` e `rdfs:seeAlso` (sem uso indevido de `owl:sameAs`).
 - **Licença de reutilização:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-- **Última atualização:** 2026-04-06.
+- **Última atualização:** 2026-11-02.
 
 ## Declaração de Uso de Ferramentas de Inteligência Artificial
 - **Ferramenta e finalidade:** Foi utilizado o modelo de linguagem **Gemini** de forma auxiliar para tirar dúvidas de sintaxe (Turtle/OWL e SPARQL), acelerar a escrita da lógica de renderização em JavaScript e apoiar a revisão textual da documentação.

@@ -16,7 +16,7 @@ res:dataset-perfis-academicos
     dcterms:title "Conjunto de Dados RDF de Perfis Acadêmicos - Universidade Exemplo"@pt ;
     dcterms:source "Dados fictícios baseados nos modelos HTML fornecidos na disciplina de Web Semântica e LOD (UFRRJ)."@pt ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-04-06"^^xsd:date ;
+    dcterms:modified "2026-11-02"^^xsd:date ;
     dcterms:conformsTo <https://luisgclopes.github.io/web-semantica-perfis/ontologia> .
 
 # =============================================================================

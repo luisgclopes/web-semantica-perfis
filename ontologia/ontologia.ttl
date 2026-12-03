@@ -19,7 +19,7 @@
     dcterms:description "Ontologia de aplicação para representação, consulta semântica e publicação como Linked Open Data de perfis acadêmicos de docentes e discentes universitários."@pt ;
     dcterms:creator "Grupo de Web Semântica e LOD - UFRRJ"@pt ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-04-06"^^xsd:date ;
+    dcterms:modified "2026-11-02"^^xsd:date ;
     owl:versionInfo "1.0.0" .
 
 # =============================================================================
