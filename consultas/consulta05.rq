@@ -1,0 +1,19 @@
+PREFIX acad:    <https://luisgclopes.github.io/web-semantica-perfis/ontologia#>
+PREFIX res:     <https://luisgclopes.github.io/web-semantica-perfis/recurso/>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+# Pergunta 5: Quais publicações estão associadas a determinado docente (Ana Exemplo) e quem são seus coautores?
+SELECT ?titulo ?ano ?nomeCoautor
+WHERE {
+  ?pub a acad:Publicacao ;
+       dcterms:title ?titulo ;
+       acad:anoPublicacao ?ano ;
+       acad:temAutor res:docente-ana-silva .
+  OPTIONAL {
+    ?pub acad:temAutor ?coautor .
+    FILTER(?coautor != res:docente-ana-silva)
+    ?coautor foaf:name ?nomeCoautor .
+  }
+}
+ORDER BY DESC(?ano) ?titulo ?nomeCoautor

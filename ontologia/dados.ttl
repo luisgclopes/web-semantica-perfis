@@ -1,0 +1,306 @@
+@prefix acad:    <https://luisgclopes.github.io/web-semantica-perfis/ontologia#> .
+@prefix res:     <https://luisgclopes.github.io/web-semantica-perfis/recurso/> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix void:    <http://rdfs.org/ns/void#> .
+
+# =============================================================================
+# Metadados do Conjunto de Dados (Dataset LOD)
+# =============================================================================
+res:dataset-perfis-academicos
+    a void:Dataset ;
+    dcterms:title "Conjunto de Dados RDF de Perfis Acadêmicos - Universidade Exemplo"@pt ;
+    dcterms:source "Dados fictícios baseados nos modelos HTML fornecidos na disciplina de Web Semântica e LOD (UFRRJ)."@pt ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-04-06"^^xsd:date ;
+    dcterms:conformsTo <https://luisgclopes.github.io/web-semantica-perfis/ontologia> .
+
+# =============================================================================
+# Instituição, Unidades, Departamentos e Cursos
+# =============================================================================
+res:inst-universidade-exemplo
+    a acad:Instituicao ;
+    rdfs:label "Universidade Exemplo"@pt ;
+    acad:sigla "UEX" .
+
+res:unid-ice
+    a acad:UnidadeAcademica ;
+    rdfs:label "Instituto de Ciências Exatas"@pt ;
+    acad:sigla "ICE" .
+
+res:unid-icsa
+    a acad:UnidadeAcademica ;
+    rdfs:label "Instituto de Ciências Sociais Aplicadas"@pt ;
+    acad:sigla "ICSA" .
+
+res:dep-computacao
+    a acad:Departamento ;
+    rdfs:label "Departamento de Computação"@pt ;
+    acad:pertenceAUnidade res:unid-ice .
+
+res:dep-matematica
+    a acad:Departamento ;
+    rdfs:label "Departamento de Matemática e Estatística"@pt ;
+    acad:pertenceAUnidade res:unid-ice .
+
+res:curso-si
+    a acad:Curso ;
+    rdfs:label "Sistemas de Informação"@pt ;
+    acad:grauCurso "Bacharelado"@pt ;
+    acad:pertenceAUnidade res:unid-ice ;
+    skos:relatedMatch <http://dbpedia.org/resource/Information_system> .
+
+res:curso-adm
+    a acad:Curso ;
+    rdfs:label "Administração"@pt ;
+    acad:grauCurso "Bacharelado"@pt ;
+    acad:pertenceAUnidade res:unid-icsa ;
+    skos:relatedMatch <http://dbpedia.org/resource/Business_administration> .
+
+# =============================================================================
+# Áreas de Conhecimento (Taxonomia SKOS + Links Externos LOD)
+# Nota: Usamos skos:exactMatch e rdfs:seeAlso (não owl:sameAs) para mapear conceitos.
+# =============================================================================
+res:esquema-areas
+    a skos:ConceptScheme ;
+    dcterms:title "Taxonomia de Áreas de Pesquisa e Interesse Acadêmico"@pt .
+
+res:area-web-semantica
+    a acad:AreaConhecimento ;
+    skos:inScheme res:esquema-areas ;
+    skos:prefLabel "Web Semântica"@pt ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q54837> ;
+    rdfs:seeAlso <http://dbpedia.org/resource/Semantic_Web> .
+
+res:area-eng-conhecimento
+    a acad:AreaConhecimento ;
+    skos:inScheme res:esquema-areas ;
+    skos:prefLabel "Engenharia de Conhecimento"@pt ;
+    rdfs:seeAlso <http://dbpedia.org/resource/Knowledge_engineering> .
+
+res:area-dados-abertos
+    a acad:AreaConhecimento ;
+    skos:inScheme res:esquema-areas ;
+    skos:prefLabel "Dados Abertos"@pt ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q309901> ;
+    rdfs:seeAlso <http://dbpedia.org/resource/Open_data> .
+
+res:area-desenvolvimento-web
+    a acad:AreaConhecimento ;
+    skos:inScheme res:esquema-areas ;
+    skos:prefLabel "Desenvolvimento Web"@pt ;
+    rdfs:seeAlso <http://dbpedia.org/resource/Web_development> .
+
+res:area-ia
+    a acad:AreaConhecimento ;
+    skos:inScheme res:esquema-areas ;
+    skos:prefLabel "Inteligência Artificial"@pt ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q11660> ;
+    rdfs:seeAlso <http://dbpedia.org/resource/Artificial_intelligence> .
+
+res:area-ciencia-dados
+    a acad:AreaConhecimento ;
+    skos:inScheme res:esquema-areas ;
+    skos:prefLabel "Ciência de Dados"@pt ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q2374463> ;
+    rdfs:seeAlso <http://dbpedia.org/resource/Data_science> .
+
+res:area-gestao-publica
+    a acad:AreaConhecimento ;
+    skos:inScheme res:esquema-areas ;
+    skos:prefLabel "Gestão Pública e Transparência"@pt ;
+    rdfs:seeAlso <http://dbpedia.org/resource/Public_administration> .
+
+# =============================================================================
+# Disciplinas
+# =============================================================================
+res:disc-web-semantica a acad:Disciplina ; rdfs:label "Web Semântica"@pt .
+res:disc-banco-dados a acad:Disciplina ; rdfs:label "Banco de Dados"@pt .
+res:disc-eng-software a acad:Disciplina ; rdfs:label "Engenharia de Software"@pt .
+res:disc-prob-estatistica a acad:Disciplina ; rdfs:label "Probabilidade e Estatística"@pt .
+res:disc-ciencia-dados a acad:Disciplina ; rdfs:label "Introdução à Ciência de Dados"@pt .
+res:disc-aprendizado-estatistico a acad:Disciplina ; rdfs:label "Aprendizado Estatístico"@pt .
+
+# =============================================================================
+# Projetos e Grupos de Pesquisa
+# =============================================================================
+res:proj-dados-abertos
+    a acad:ProjetoPesquisa ;
+    rdfs:label "Projeto Exemplo de Dados Abertos"@pt ;
+    dcterms:description "Integração, modelagem semântica e publicação de dados acadêmicos abertos."@pt .
+
+res:proj-observatorio-publico
+    a acad:ProjetoPesquisa ;
+    rdfs:label "Observatório de Transparência e Dados Públicos"@pt ;
+    dcterms:description "Coleta, análise estatística e visualização de indicadores públicos municipais."@pt .
+
+res:proj-monitoria-bd
+    a acad:ProjetoPesquisa ;
+    rdfs:label "Monitoria de Banco de Dados"@pt ;
+    dcterms:description "Apoio didático aos estudantes nas práticas de modelagem e consultas a bancos de dados."@pt .
+
+res:gp-sistemas-inteligentes
+    a acad:GrupoPesquisa ;
+    rdfs:label "Grupo de Pesquisa em Sistemas Inteligentes"@pt ;
+    dcterms:description "Pesquisa em representação do conhecimento, Web Semântica e sistemas baseados em IA."@pt .
+
+res:gp-dados-sociedade
+    a acad:GrupoPesquisa ;
+    rdfs:label "Grupo de Estudos em Dados e Sociedade"@pt ;
+    dcterms:description "Análise quantitativa de dados públicos e políticas de transparência."@pt .
+
+# =============================================================================
+# Pessoas: Docentes (2)
+# =============================================================================
+res:docente-ana-silva
+    a acad:Docente ;
+    foaf:name "Profa. Dra. Ana Exemplo da Silva" ;
+    acad:cargo "Professora Associada"@pt ;
+    foaf:mbox <mailto:ana.exemplo@example.edu> ;
+    foaf:homepage <https://anaexemplo.example.com/> ;
+    acad:vinculadoAInstituicao res:inst-universidade-exemplo ;
+    acad:vinculadoAUnidade res:unid-ice ;
+    acad:vinculadoAoDepartamento res:dep-computacao ;
+    acad:atuaNaArea res:area-web-semantica , res:area-eng-conhecimento , res:area-dados-abertos ;
+    acad:ministraDisciplina res:disc-web-semantica , res:disc-banco-dados , res:disc-eng-software ;
+    acad:participaDeProjeto res:proj-dados-abertos ;
+    acad:participaDeGrupo res:gp-sistemas-inteligentes ;
+    acad:possuiFormacao res:form-ana-doutorado , res:form-ana-mestrado , res:form-ana-graduacao .
+
+res:form-ana-doutorado a acad:FormacaoAcademica ;
+    acad:tituloFormacao "Doutorado em Ciência da Computação"@pt ;
+    acad:instituicaoFormacao "Universidade Exemplo" ;
+    acad:periodoFormacao "2018" .
+res:form-ana-mestrado a acad:FormacaoAcademica ;
+    acad:tituloFormacao "Mestrado em Informática"@pt ;
+    acad:instituicaoFormacao "Universidade Exemplo" ;
+    acad:periodoFormacao "2012" .
+res:form-ana-graduacao a acad:FormacaoAcademica ;
+    acad:tituloFormacao "Graduação em Sistemas de Informação"@pt ;
+    acad:instituicaoFormacao "Universidade Exemplo" ;
+    acad:periodoFormacao "2009" .
+
+res:docente-carlos-souza
+    a acad:Docente ;
+    foaf:name "Prof. Dr. Carlos Modelo de Souza" ;
+    acad:cargo "Professor Adjunto"@pt ;
+    foaf:mbox <mailto:carlos.modelo@example.edu> ;
+    foaf:homepage <https://carlosmodelo.example.com/> ;
+    acad:vinculadoAInstituicao res:inst-universidade-exemplo ;
+    acad:vinculadoAUnidade res:unid-ice ;
+    acad:vinculadoAoDepartamento res:dep-matematica ;
+    acad:atuaNaArea res:area-ciencia-dados , res:area-ia , res:area-dados-abertos ;
+    acad:ministraDisciplina res:disc-prob-estatistica , res:disc-ciencia-dados , res:disc-aprendizado-estatistico ;
+    acad:participaDeProjeto res:proj-dados-abertos , res:proj-observatorio-publico ;
+    acad:participaDeGrupo res:gp-dados-sociedade ;
+    acad:possuiFormacao res:form-carlos-doutorado , res:form-carlos-mestrado , res:form-carlos-graduacao .
+
+res:form-carlos-doutorado a acad:FormacaoAcademica ;
+    acad:tituloFormacao "Doutorado em Estatística Aplicada"@pt ;
+    acad:instituicaoFormacao "Universidade Exemplo" ;
+    acad:periodoFormacao "2020" .
+res:form-carlos-mestrado a acad:FormacaoAcademica ;
+    acad:tituloFormacao "Mestrado em Matemática Aplicada"@pt ;
+    acad:instituicaoFormacao "Universidade Exemplo" ;
+    acad:periodoFormacao "2015" .
+res:form-carlos-graduacao a acad:FormacaoAcademica ;
+    acad:tituloFormacao "Bacharelado em Estatística"@pt ;
+    acad:instituicaoFormacao "Universidade Exemplo" ;
+    acad:periodoFormacao "2012" .
+
+# =============================================================================
+# Pessoas: Discentes (2)
+# =============================================================================
+res:discente-joao-pereira
+    a acad:Discente ;
+    foaf:name "João Exemplo Pereira" ;
+    acad:cargo "Discente de Sistemas de Informação"@pt ;
+    acad:anoIngresso "2024"^^xsd:gYear ;
+    acad:periodoAtual "5º período"@pt ;
+    foaf:mbox <mailto:joao.exemplo@example.edu> ;
+    foaf:homepage <https://joaoexemplo.example.com/> ;
+    acad:vinculadoAInstituicao res:inst-universidade-exemplo ;
+    acad:vinculadoAUnidade res:unid-ice ;
+    acad:matriculadoNoCurso res:curso-si ;
+    acad:atuaNaArea res:area-desenvolvimento-web , res:area-dados-abertos , res:area-ia ;
+    acad:participaDeProjeto res:proj-dados-abertos , res:proj-monitoria-bd ;
+    acad:participaDeGrupo res:gp-sistemas-inteligentes ;
+    acad:possuiFormacao res:form-joao-graduacao .
+
+res:form-joao-graduacao a acad:FormacaoAcademica ;
+    acad:tituloFormacao "Bacharelado em Sistemas de Informação"@pt ;
+    acad:instituicaoFormacao "Universidade Exemplo" ;
+    acad:periodoFormacao "Ingresso: 2024 · 5º período" .
+
+res:discente-mariana-oliveira
+    a acad:Discente ;
+    foaf:name "Mariana Fictícia Oliveira" ;
+    acad:cargo "Discente de Administração"@pt ;
+    acad:anoIngresso "2023"^^xsd:gYear ;
+    acad:periodoAtual "7º período"@pt ;
+    foaf:mbox <mailto:mariana.ficticia@example.edu> ;
+    foaf:homepage <https://marianaficticia.example.com/> ;
+    acad:vinculadoAInstituicao res:inst-universidade-exemplo ;
+    acad:vinculadoAUnidade res:unid-icsa ;
+    acad:matriculadoNoCurso res:curso-adm ;
+    acad:atuaNaArea res:area-gestao-publica , res:area-dados-abertos , res:area-ciencia-dados ;
+    acad:participaDeProjeto res:proj-observatorio-publico ;
+    acad:participaDeGrupo res:gp-dados-sociedade ;
+    acad:possuiFormacao res:form-mariana-graduacao .
+
+res:form-mariana-graduacao a acad:FormacaoAcademica ;
+    acad:tituloFormacao "Bacharelado em Administração"@pt ;
+    acad:instituicaoFormacao "Universidade Exemplo" ;
+    acad:periodoFormacao "Ingresso: 2023 · 7º período" .
+
+# Coautor externo (sem vínculo com a universidade, tipado apenas como foaf:Person)
+res:autor-ext-ricardo-mendes
+    a foaf:Person ;
+    foaf:name "Ricardo Fictício Mendes" .
+
+# =============================================================================
+# Publicações e Coautorias
+# =============================================================================
+res:pub-dados-conectados-2024
+    a acad:Publicacao ;
+    dcterms:title "Exemplo de publicação sobre dados conectados no contexto universitário"@pt ;
+    acad:anoPublicacao "2024"^^xsd:gYear ;
+    acad:tipoPublicacao "Artigo em periódico"@pt ;
+    acad:referenciaBibliografica "Silva, A. E.; Souza, C. M.; Pereira, J. E. (2024). Exemplo de publicação sobre dados conectados no contexto universitário." ;
+    acad:temAutor res:docente-ana-silva , res:docente-carlos-souza , res:discente-joao-pereira .
+
+res:pub-rep-conhecimento-2022
+    a acad:Publicacao ;
+    dcterms:title "Exemplo de estudo em representação do conhecimento com ontologias"@pt ;
+    acad:anoPublicacao "2022"^^xsd:gYear ;
+    acad:tipoPublicacao "Artigo em conferência"@pt ;
+    acad:referenciaBibliografica "Silva, A. E.; Mendes, R. F. (2022). Exemplo de estudo em representação do conhecimento com ontologias." ;
+    acad:temAutor res:docente-ana-silva , res:autor-ext-ricardo-mendes .
+
+res:pub-transparencia-2025
+    a acad:Publicacao ;
+    dcterms:title "Indicadores abertos para acompanhamento da gestão municipal"@pt ;
+    acad:anoPublicacao "2025"^^xsd:gYear ;
+    acad:tipoPublicacao "Artigo em conferência"@pt ;
+    acad:referenciaBibliografica "Souza, C. M.; Oliveira, M. F. (2025). Indicadores abertos para acompanhamento da gestão municipal." ;
+    acad:temAutor res:docente-carlos-souza , res:discente-mariana-oliveira .
+
+res:pub-prototipo-2025
+    a acad:Publicacao ;
+    dcterms:title "Protótipo de aplicação para organização de dados acadêmicos"@pt ;
+    acad:anoPublicacao "2025"^^xsd:gYear ;
+    acad:tipoPublicacao "Trabalho acadêmico"@pt ;
+    acad:referenciaBibliografica "Pereira, J. E. (2025). Protótipo de aplicação para organização de dados acadêmicos." ;
+    acad:temAutor res:discente-joao-pereira .
+
+res:pub-evento-univ-2025
+    a acad:Publicacao ;
+    dcterms:title "Apresentação de trabalho em evento universitário sobre Dados Abertos"@pt ;
+    acad:anoPublicacao "2025"^^xsd:gYear ;
+    acad:tipoPublicacao "Resumo expandido"@pt ;
+    acad:referenciaBibliografica "Pereira, J. E.; Silva, A. E. (2025). Apresentação de trabalho em evento universitário sobre Dados Abertos." ;
+    acad:temAutor res:discente-joao-pereira , res:docente-ana-silva .

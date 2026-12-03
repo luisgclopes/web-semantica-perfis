@@ -1,0 +1,16 @@
+PREFIX acad: <https://luisgclopes.github.io/web-semantica-perfis/ontologia#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Pergunta 4: Quais docentes e discentes participam de um mesmo projeto de pesquisa?
+SELECT ?projeto ?nomeDocente ?nomeDiscente
+WHERE {
+  ?docente a acad:Docente ;
+           foaf:name ?nomeDocente ;
+           acad:participaDeProjeto ?projUri .
+  ?discente a acad:Discente ;
+            foaf:name ?nomeDiscente ;
+            acad:participaDeProjeto ?projUri .
+  ?projUri rdfs:label ?projeto .
+}
+ORDER BY ?projeto ?nomeDocente ?nomeDiscente

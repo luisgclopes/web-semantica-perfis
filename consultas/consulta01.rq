@@ -1,0 +1,15 @@
+PREFIX acad: <https://luisgclopes.github.io/web-semantica-perfis/ontologia#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Pergunta 1: Quais são os docentes cadastrados e seus respectivos departamentos ou unidades acadêmicas?
+SELECT ?nomeDocente ?departamento ?unidade
+WHERE {
+  ?docente a acad:Docente ;
+           foaf:name ?nomeDocente ;
+           acad:vinculadoAoDepartamento ?dep ;
+           acad:vinculadoAUnidade ?unid .
+  ?dep rdfs:label ?departamento .
+  ?unid rdfs:label ?unidade .
+}
+ORDER BY ?nomeDocente

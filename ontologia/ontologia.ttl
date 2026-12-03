@@ -1,0 +1,284 @@
+@prefix acad:    <https://luisgclopes.github.io/web-semantica-perfis/ontologia#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema:  <https://schema.org/> .
+@prefix org:     <http://www.w3.org/ns/org#> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+
+# =============================================================================
+# Metadados da Ontologia
+# =============================================================================
+<https://luisgclopes.github.io/web-semantica-perfis/ontologia>
+    a owl:Ontology ;
+    dcterms:title "Ontologia de Perfis Acadêmicos (ACAD)"@pt ;
+    dcterms:description "Ontologia de aplicação para representação, consulta semântica e publicação como Linked Open Data de perfis acadêmicos de docentes e discentes universitários."@pt ;
+    dcterms:creator "Grupo de Web Semântica e LOD - UFRRJ"@pt ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-04-06"^^xsd:date ;
+    owl:versionInfo "1.0.0" .
+
+# =============================================================================
+# Classes e Hierarquia
+# =============================================================================
+
+acad:PessoaAcademica
+    a owl:Class ;
+    rdfs:subClassOf foaf:Person ,
+        [ a owl:Restriction ;
+          owl:onProperty acad:vinculadoAUnidade ;
+          owl:someValuesFrom acad:UnidadeAcademica ] ;
+    rdfs:label "Pessoa Acadêmica"@pt ;
+    rdfs:comment "Pessoa com vínculo formal em uma instituição universitária (docente ou discente)."@pt .
+
+acad:Docente
+    a owl:Class ;
+    rdfs:subClassOf acad:PessoaAcademica ,
+        [ a owl:Restriction ;
+          owl:onProperty acad:vinculadoAoDepartamento ;
+          owl:someValuesFrom acad:Departamento ] ;
+    owl:disjointWith acad:Discente ;
+    rdfs:label "Docente"@pt ;
+    rdfs:comment "Professor(a) vinculado(a) a um departamento e unidade acadêmica."@pt .
+
+acad:Discente
+    a owl:Class ;
+    rdfs:subClassOf acad:PessoaAcademica ,
+        [ a owl:Restriction ;
+          owl:onProperty acad:matriculadoNoCurso ;
+          owl:someValuesFrom acad:Curso ] ;
+    rdfs:label "Discente"@pt ;
+    rdfs:comment "Estudante matriculado(a) em um curso acadêmico."@pt .
+
+acad:Instituicao
+    a owl:Class ;
+    rdfs:subClassOf org:Organization , schema:CollegeOrUniversity ;
+    rdfs:label "Instituição de Ensino"@pt ;
+    rdfs:comment "Universidade ou instituição de ensino superior."@pt .
+
+acad:UnidadeAcademica
+    a owl:Class ;
+    rdfs:subClassOf org:OrganizationalUnit ;
+    rdfs:label "Unidade Acadêmica"@pt ;
+    rdfs:comment "Instituto, faculdade ou centro acadêmico dentro da universidade."@pt .
+
+acad:Departamento
+    a owl:Class ;
+    rdfs:subClassOf org:OrganizationalUnit ;
+    rdfs:label "Departamento"@pt ;
+    rdfs:comment "Departamento acadêmico subordinado a uma unidade acadêmica."@pt .
+
+acad:Curso
+    a owl:Class ;
+    rdfs:subClassOf schema:Course ;
+    rdfs:label "Curso"@pt ;
+    rdfs:comment "Curso de graduação ou pós-graduação ofertado pela universidade."@pt .
+
+acad:Disciplina
+    a owl:Class ;
+    rdfs:subClassOf schema:Course ;
+    rdfs:label "Disciplina"@pt ;
+    rdfs:comment "Componente curricular ministrado por docentes."@pt .
+
+acad:AreaConhecimento
+    a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Área de Conhecimento"@pt ;
+    rdfs:comment "Área de atuação, pesquisa ou interesse acadêmico."@pt .
+
+acad:ProjetoPesquisa
+    a owl:Class ;
+    rdfs:subClassOf foaf:Project ;
+    rdfs:label "Projeto de Pesquisa ou Atividade Acadêmica"@pt ;
+    rdfs:comment "Projeto de pesquisa, extensão ou atividade acadêmica com participação de docentes e/ou discentes."@pt .
+
+acad:GrupoPesquisa
+    a owl:Class ;
+    rdfs:subClassOf foaf:Group , org:OrganizationalUnit ;
+    rdfs:label "Grupo de Pesquisa"@pt ;
+    rdfs:comment "Grupo formal de pesquisadores e estudantes."@pt .
+
+acad:Publicacao
+    a owl:Class ;
+    rdfs:subClassOf schema:ScholarlyArticle , bibo:Document ;
+    rdfs:label "Publicação Acadêmica"@pt ;
+    rdfs:comment "Artigo, resumo ou trabalho acadêmico produzido por uma ou mais pessoas."@pt .
+
+acad:FormacaoAcademica
+    a owl:Class ;
+    rdfs:label "Formação Acadêmica"@pt ;
+    rdfs:comment "Titulação ou curso concluído/em andamento por uma pessoa acadêmica."@pt .
+
+# =============================================================================
+# Propriedades de Objeto (Object Properties)
+# =============================================================================
+
+acad:vinculadoAInstituicao
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf org:memberOf ;
+    rdfs:domain acad:PessoaAcademica ;
+    rdfs:range acad:Instituicao ;
+    rdfs:label "vinculado à instituição"@pt .
+
+acad:vinculadoAUnidade
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf org:memberOf ;
+    rdfs:domain acad:PessoaAcademica ;
+    rdfs:range acad:UnidadeAcademica ;
+    rdfs:label "vinculado à unidade acadêmica"@pt .
+
+acad:vinculadoAoDepartamento
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf org:memberOf ;
+    rdfs:domain acad:Docente ;
+    rdfs:range acad:Departamento ;
+    rdfs:label "vinculado ao departamento"@pt .
+
+acad:matriculadoNoCurso
+    a owl:ObjectProperty ;
+    rdfs:domain acad:Discente ;
+    rdfs:range acad:Curso ;
+    rdfs:label "matriculado no curso"@pt .
+
+acad:pertenceAUnidade
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf org:unitOf ;
+    rdfs:domain [ a owl:Class ;
+                  owl:unionOf ( acad:Departamento acad:Curso ) ] ;
+    rdfs:range acad:UnidadeAcademica ;
+    rdfs:label "pertence à unidade acadêmica"@pt .
+
+acad:atuaNaArea
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf foaf:topic_interest ;
+    rdfs:domain acad:PessoaAcademica ;
+    rdfs:range acad:AreaConhecimento ;
+    rdfs:label "atua ou tem interesse na área"@pt .
+
+acad:ministraDisciplina
+    a owl:ObjectProperty ;
+    rdfs:domain acad:Docente ;
+    rdfs:range acad:Disciplina ;
+    rdfs:label "ministra disciplina"@pt .
+
+acad:participaDeProjeto
+    a owl:ObjectProperty ;
+    owl:inverseOf acad:temParticipante ;
+    rdfs:domain acad:PessoaAcademica ;
+    rdfs:range acad:ProjetoPesquisa ;
+    rdfs:label "participa de projeto"@pt .
+
+acad:temParticipante
+    a owl:ObjectProperty ;
+    owl:inverseOf acad:participaDeProjeto ;
+    rdfs:domain acad:ProjetoPesquisa ;
+    rdfs:range acad:PessoaAcademica ;
+    rdfs:label "tem participante"@pt .
+
+acad:participaDeGrupo
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf org:memberOf ;
+    rdfs:domain acad:PessoaAcademica ;
+    rdfs:range acad:GrupoPesquisa ;
+    rdfs:label "participa de grupo de pesquisa"@pt .
+
+acad:temAutor
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf dcterms:creator ;
+    owl:inverseOf acad:autorDe ;
+    rdfs:domain acad:Publicacao ;
+    rdfs:range foaf:Person ;
+    rdfs:label "tem autor"@pt .
+
+acad:autorDe
+    a owl:ObjectProperty ;
+    owl:inverseOf acad:temAutor ;
+    rdfs:domain foaf:Person ;
+    rdfs:range acad:Publicacao ;
+    rdfs:label "é autor de"@pt .
+
+acad:possuiFormacao
+    a owl:ObjectProperty ;
+    rdfs:domain acad:PessoaAcademica ;
+    rdfs:range acad:FormacaoAcademica ;
+    rdfs:label "possui formação acadêmica"@pt .
+
+# =============================================================================
+# Propriedades de Dados (Datatype Properties)
+# =============================================================================
+
+acad:cargo
+    a owl:DatatypeProperty ;
+    rdfs:domain acad:PessoaAcademica ;
+    rdfs:range xsd:string ;
+    rdfs:label "cargo ou papel institucional"@pt .
+
+acad:anoIngresso
+    a owl:DatatypeProperty ;
+    rdfs:domain acad:Discente ;
+    rdfs:range xsd:gYear ;
+    rdfs:label "ano de ingresso"@pt .
+
+acad:periodoAtual
+    a owl:DatatypeProperty ;
+    rdfs:domain acad:Discente ;
+    rdfs:range xsd:string ;
+    rdfs:label "período atual"@pt .
+
+acad:apresentacao
+    a owl:DatatypeProperty ;
+    rdfs:domain acad:PessoaAcademica ;
+    rdfs:range xsd:string ;
+    rdfs:label "texto de apresentação"@pt .
+
+acad:sigla
+    a owl:DatatypeProperty ;
+    rdfs:domain org:Organization ;
+    rdfs:range xsd:string ;
+    rdfs:label "sigla"@pt .
+
+acad:grauCurso
+    a owl:DatatypeProperty ;
+    rdfs:domain acad:Curso ;
+    rdfs:range xsd:string ;
+    rdfs:label "grau do curso"@pt .
+
+acad:anoPublicacao
+    a owl:DatatypeProperty ;
+    rdfs:domain acad:Publicacao ;
+    rdfs:range xsd:gYear ;
+    rdfs:label "ano de publicação"@pt .
+
+acad:tipoPublicacao
+    a owl:DatatypeProperty ;
+    rdfs:domain acad:Publicacao ;
+    rdfs:range xsd:string ;
+    rdfs:label "tipo de publicação"@pt .
+
+acad:referenciaBibliografica
+    a owl:DatatypeProperty ;
+    rdfs:domain acad:Publicacao ;
+    rdfs:range xsd:string ;
+    rdfs:label "referência bibliográfica"@pt .
+
+acad:tituloFormacao
+    a owl:DatatypeProperty ;
+    rdfs:domain acad:FormacaoAcademica ;
+    rdfs:range xsd:string ;
+    rdfs:label "título da formação"@pt .
+
+acad:instituicaoFormacao
+    a owl:DatatypeProperty ;
+    rdfs:domain acad:FormacaoAcademica ;
+    rdfs:range xsd:string ;
+    rdfs:label "instituição da formação"@pt .
+
+acad:periodoFormacao
+    a owl:DatatypeProperty ;
+    rdfs:domain acad:FormacaoAcademica ;
+    rdfs:range xsd:string ;
+    rdfs:label "ano ou período da formação"@pt .

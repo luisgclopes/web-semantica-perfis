@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Diretório de perfis acadêmicos de docentes e discentes integrado à Web Semântica e Linked Open Data.">
+  <title>Diretório de Perfis Acadêmicos | Universidade Exemplo</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <a href="index.html" class="site-title" id="site-title">Universidade Exemplo</a>
+        <p class="site-subtitle" id="site-subtitle">Diretório de perfis acadêmicos</p>
+      </div>
+      <nav class="header-nav" aria-label="Links de dados abertos">
+        <a href="dados/perfis.json">Dados JSON</a>
+        <a href="../ontologia/dados.ttl" id="nav-rdf">Dados RDF (Turtle)</a>
+        <a href="../ontologia/ontologia.owl" id="nav-owl">Ontologia (OWL)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Web Semântica &amp; Linked Open Data</p>
+      <h1>Diretório de Perfis Acadêmicos</h1>
+      <p>Perfis de docentes e discentes gerados dinamicamente a partir de dados estruturados e integrados a uma ontologia OWL/RDF.</p>
+    </section>
+
+    <section class="card" aria-label="Filtros de busca">
+      <div class="filters">
+        <input type="search" id="filtro-busca" placeholder="Buscar por nome, área de atuação ou cargo..." aria-label="Buscar perfis">
+        <select id="filtro-tipo" aria-label="Filtrar por tipo de perfil">
+          <option value="todos">Todos os perfis</option>
+          <option value="docente">Docentes</option>
+          <option value="discente">Discentes</option>
+        </select>
+        <select id="filtro-unidade" aria-label="Filtrar por unidade acadêmica">
+          <option value="todas">Todas as unidades</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="lista-perfis" class="profiles-grid" aria-live="polite">
+      <p class="note">Carregando perfis...</p>
+    </section>
+
+    <section class="card" style="margin-top: 1.5rem;">
+      <h2>Sobre os dados abertos (LOD)</h2>
+      <p id="meta-fonte"></p>
+      <p class="note" id="meta-licenca"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Diretório demonstrativo com dados fictícios. Desenvolvido para a disciplina de Web Semântica e Linked Open Data.
+  </footer>
+
+  <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#ministraDisciplina">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Docente"/>
+    <rdfs:range rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Disciplina"/>
+    <rdfs:label xml:lang="pt">ministra disciplina</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#temParticipante">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#participaDeProjeto"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#ProjetoPesquisa"/>
+    <rdfs:range rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#PessoaAcademica"/>
+    <rdfs:label xml:lang="pt">tem participante</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#anoIngresso">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Discente"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#gYear"/>
+    <rdfs:label xml:lang="pt">ano de ingresso</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#tituloFormacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#FormacaoAcademica"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="pt">título da formação</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Discente">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#PessoaAcademica"/>
+    <rdfs:subClassOf rdf:nodeID="ne2293889389a48099907045dea6f2932b3"/>
+    <rdfs:label xml:lang="pt">Discente</rdfs:label>
+    <rdfs:comment xml:lang="pt">Estudante matriculado(a) em um curso acadêmico.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#periodoFormacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#FormacaoAcademica"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="pt">ano ou período da formação</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#referenciaBibliografica">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Publicacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="pt">referência bibliográfica</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#AreaConhecimento">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label xml:lang="pt">Área de Conhecimento</rdfs:label>
+    <rdfs:comment xml:lang="pt">Área de atuação, pesquisa ou interesse acadêmico.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#temAutor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/creator"/>
+    <owl:inverseOf rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#autorDe"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Publicacao"/>
+    <rdfs:range rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <rdfs:label xml:lang="pt">tem autor</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#matriculadoNoCurso">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Discente"/>
+    <rdfs:range rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Curso"/>
+    <rdfs:label xml:lang="pt">matriculado no curso</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#tipoPublicacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Publicacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="pt">tipo de publicação</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#PessoaAcademica">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <rdfs:subClassOf rdf:nodeID="ne2293889389a48099907045dea6f2932b1"/>
+    <rdfs:label xml:lang="pt">Pessoa Acadêmica</rdfs:label>
+    <rdfs:comment xml:lang="pt">Pessoa com vínculo formal em uma instituição universitária (docente ou discente).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <dcterms:title xml:lang="pt">Ontologia de Perfis Acadêmicos (ACAD)</dcterms:title>
+    <dcterms:description xml:lang="pt">Ontologia de aplicação para representação, consulta semântica e publicação como Linked Open Data de perfis acadêmicos de docentes e discentes universitários.</dcterms:description>
+    <dcterms:creator xml:lang="pt">Grupo de Web Semântica e LOD - UFRRJ</dcterms:creator>
+    <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-04-06</dcterms:modified>
+    <owl:versionInfo>1.0.0</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#vinculadoAUnidade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/org#memberOf"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#PessoaAcademica"/>
+    <rdfs:range rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#UnidadeAcademica"/>
+    <rdfs:label xml:lang="pt">vinculado à unidade acadêmica</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#ProjetoPesquisa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Project"/>
+    <rdfs:label xml:lang="pt">Projeto de Pesquisa ou Atividade Acadêmica</rdfs:label>
+    <rdfs:comment xml:lang="pt">Projeto de pesquisa, extensão ou atividade acadêmica com participação de docentes e/ou discentes.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Curso">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://schema.org/Course"/>
+    <rdfs:label xml:lang="pt">Curso</rdfs:label>
+    <rdfs:comment xml:lang="pt">Curso de graduação ou pós-graduação ofertado pela universidade.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#UnidadeAcademica">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/org#OrganizationalUnit"/>
+    <rdfs:label xml:lang="pt">Unidade Acadêmica</rdfs:label>
+    <rdfs:comment xml:lang="pt">Instituto, faculdade ou centro acadêmico dentro da universidade.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Docente">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#PessoaAcademica"/>
+    <rdfs:subClassOf rdf:nodeID="ne2293889389a48099907045dea6f2932b2"/>
+    <owl:disjointWith rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Discente"/>
+    <rdfs:label xml:lang="pt">Docente</rdfs:label>
+    <rdfs:comment xml:lang="pt">Professor(a) vinculado(a) a um departamento e unidade acadêmica.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#periodoAtual">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Discente"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="pt">período atual</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#cargo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#PessoaAcademica"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="pt">cargo ou papel institucional</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#participaDeGrupo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/org#memberOf"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#PessoaAcademica"/>
+    <rdfs:range rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#GrupoPesquisa"/>
+    <rdfs:label xml:lang="pt">participa de grupo de pesquisa</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#possuiFormacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#PessoaAcademica"/>
+    <rdfs:range rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#FormacaoAcademica"/>
+    <rdfs:label xml:lang="pt">possui formação acadêmica</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#participaDeProjeto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#temParticipante"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#PessoaAcademica"/>
+    <rdfs:range rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#ProjetoPesquisa"/>
+    <rdfs:label xml:lang="pt">participa de projeto</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#pertenceAUnidade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/org#unitOf"/>
+    <rdfs:domain rdf:nodeID="ne2293889389a48099907045dea6f2932b4"/>
+    <rdfs:range rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#UnidadeAcademica"/>
+    <rdfs:label xml:lang="pt">pertence à unidade acadêmica</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne2293889389a48099907045dea6f2932b2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#vinculadoAoDepartamento"/>
+    <owl:someValuesFrom rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Departamento"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#atuaNaArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://xmlns.com/foaf/0.1/topic_interest"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#PessoaAcademica"/>
+    <rdfs:range rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#AreaConhecimento"/>
+    <rdfs:label xml:lang="pt">atua ou tem interesse na área</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Instituicao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/org#Organization"/>
+    <rdfs:subClassOf rdf:resource="https://schema.org/CollegeOrUniversity"/>
+    <rdfs:label xml:lang="pt">Instituição de Ensino</rdfs:label>
+    <rdfs:comment xml:lang="pt">Universidade ou instituição de ensino superior.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#vinculadoAoDepartamento">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/org#memberOf"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Docente"/>
+    <rdfs:range rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Departamento"/>
+    <rdfs:label xml:lang="pt">vinculado ao departamento</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#autorDe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#temAutor"/>
+    <rdfs:domain rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <rdfs:range rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Publicacao"/>
+    <rdfs:label xml:lang="pt">é autor de</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Publicacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://schema.org/ScholarlyArticle"/>
+    <rdfs:subClassOf rdf:resource="http://purl.org/ontology/bibo/Document"/>
+    <rdfs:label xml:lang="pt">Publicação Acadêmica</rdfs:label>
+    <rdfs:comment xml:lang="pt">Artigo, resumo ou trabalho acadêmico produzido por uma ou mais pessoas.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#sigla">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.w3.org/ns/org#Organization"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="pt">sigla</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#grauCurso">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Curso"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="pt">grau do curso</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Disciplina">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://schema.org/Course"/>
+    <rdfs:label xml:lang="pt">Disciplina</rdfs:label>
+    <rdfs:comment xml:lang="pt">Componente curricular ministrado por docentes.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#instituicaoFormacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#FormacaoAcademica"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="pt">instituição da formação</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#apresentacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#PessoaAcademica"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="pt">texto de apresentação</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#GrupoPesquisa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Group"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/org#OrganizationalUnit"/>
+    <rdfs:label xml:lang="pt">Grupo de Pesquisa</rdfs:label>
+    <rdfs:comment xml:lang="pt">Grupo formal de pesquisadores e estudantes.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne2293889389a48099907045dea6f2932b3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#matriculadoNoCurso"/>
+    <owl:someValuesFrom rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Curso"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Departamento">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/org#OrganizationalUnit"/>
+    <rdfs:label xml:lang="pt">Departamento</rdfs:label>
+    <rdfs:comment xml:lang="pt">Departamento acadêmico subordinado a uma unidade acadêmica.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#vinculadoAInstituicao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/org#memberOf"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#PessoaAcademica"/>
+    <rdfs:range rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Instituicao"/>
+    <rdfs:label xml:lang="pt">vinculado à instituição</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#anoPublicacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Publicacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#gYear"/>
+    <rdfs:label xml:lang="pt">ano de publicação</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne2293889389a48099907045dea6f2932b5">
+    <rdf:first rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Departamento"/>
+    <rdf:rest rdf:nodeID="ne2293889389a48099907045dea6f2932b6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne2293889389a48099907045dea6f2932b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#vinculadoAUnidade"/>
+    <owl:someValuesFrom rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#UnidadeAcademica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://luisgclopes.github.io/web-semantica-perfis/ontologia#FormacaoAcademica">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Formação Acadêmica</rdfs:label>
+    <rdfs:comment xml:lang="pt">Titulação ou curso concluído/em andamento por uma pessoa acadêmica.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne2293889389a48099907045dea6f2932b4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="ne2293889389a48099907045dea6f2932b5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ne2293889389a48099907045dea6f2932b6">
+    <rdf:first rdf:resource="https://luisgclopes.github.io/web-semantica-perfis/ontologia#Curso"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+</rdf:RDF>

@@ -1,0 +1,308 @@
+{
+  "metadados": {
+    "tituloSite": "Universidade Exemplo",
+    "subtituloSite": "Diretório de perfis acadêmicos",
+    "baseUri": "https://luisgclopes.github.io/web-semantica-perfis/recurso/",
+    "ontologiaUrl": "../ontologia/ontologia.owl",
+    "dadosRdfUrl": "../ontologia/dados.ttl",
+    "fonte": "Dados fictícios baseados nos modelos acadêmicos fornecidos pela disciplina de Web Semântica e LOD (UFRRJ).",
+    "licenca": "CC BY 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "dataAtualizacao": "2026-04-06"
+  },
+  "instituicao": {
+    "id": "inst-universidade-exemplo",
+    "nome": "Universidade Exemplo",
+    "sigla": "UEX"
+  },
+  "unidades": {
+    "unid-ice": {
+      "id": "unid-ice",
+      "nome": "Instituto de Ciências Exatas",
+      "sigla": "ICE"
+    },
+    "unid-icsa": {
+      "id": "unid-icsa",
+      "nome": "Instituto de Ciências Sociais Aplicadas",
+      "sigla": "ICSA"
+    }
+  },
+  "departamentos": {
+    "dep-computacao": {
+      "id": "dep-computacao",
+      "nome": "Departamento de Computação",
+      "unidadeId": "unid-ice"
+    },
+    "dep-matematica": {
+      "id": "dep-matematica",
+      "nome": "Departamento de Matemática e Estatística",
+      "unidadeId": "unid-ice"
+    }
+  },
+  "cursos": {
+    "curso-si": {
+      "id": "curso-si",
+      "nome": "Sistemas de Informação",
+      "grau": "Bacharelado",
+      "unidadeId": "unid-ice"
+    },
+    "curso-adm": {
+      "id": "curso-adm",
+      "nome": "Administração",
+      "grau": "Bacharelado",
+      "unidadeId": "unid-icsa"
+    }
+  },
+  "areas": {
+    "area-web-semantica": {
+      "id": "area-web-semantica",
+      "nome": "Web Semântica"
+    },
+    "area-eng-conhecimento": {
+      "id": "area-eng-conhecimento",
+      "nome": "Engenharia de Conhecimento"
+    },
+    "area-dados-abertos": {
+      "id": "area-dados-abertos",
+      "nome": "Dados Abertos"
+    },
+    "area-desenvolvimento-web": {
+      "id": "area-desenvolvimento-web",
+      "nome": "Desenvolvimento Web"
+    },
+    "area-ia": {
+      "id": "area-ia",
+      "nome": "Inteligência Artificial"
+    },
+    "area-ciencia-dados": {
+      "id": "area-ciencia-dados",
+      "nome": "Ciência de Dados"
+    },
+    "area-gestao-publica": {
+      "id": "area-gestao-publica",
+      "nome": "Gestão Pública e Transparência"
+    }
+  },
+  "gruposPesquisa": {
+    "gp-sistemas-inteligentes": {
+      "id": "gp-sistemas-inteligentes",
+      "nome": "Grupo de Pesquisa em Sistemas Inteligentes",
+      "descricao": "Pesquisa em representação do conhecimento, Web Semântica e sistemas baseados em IA."
+    },
+    "gp-dados-sociedade": {
+      "id": "gp-dados-sociedade",
+      "nome": "Grupo de Estudos em Dados e Sociedade",
+      "descricao": "Análise quantitativa de dados públicos e políticas de transparência."
+    }
+  },
+  "projetos": {
+    "proj-dados-abertos": {
+      "id": "proj-dados-abertos",
+      "nome": "Projeto Exemplo de Dados Abertos",
+      "descricao": "Integração, modelagem semântica e publicação de dados acadêmicos abertos."
+    },
+    "proj-observatorio-publico": {
+      "id": "proj-observatorio-publico",
+      "nome": "Observatório de Transparência e Dados Públicos",
+      "descricao": "Coleta, análise estatística e visualização de indicadores públicos municipais."
+    },
+    "proj-monitoria-bd": {
+      "id": "proj-monitoria-bd",
+      "nome": "Monitoria de Banco de Dados",
+      "descricao": "Apoio didático aos estudantes nas práticas de modelagem e consultas a bancos de dados."
+    }
+  },
+  "publicacoes": {
+    "pub-dados-conectados-2024": {
+      "id": "pub-dados-conectados-2024",
+      "titulo": "Exemplo de publicação sobre dados conectados no contexto universitário",
+      "ano": 2024,
+      "tipo": "Artigo em periódico",
+      "referencia": "Silva, A. E.; Souza, C. M.; Pereira, J. E. (2024). Exemplo de publicação sobre dados conectados no contexto universitário.",
+      "autores": [
+        { "pessoaId": "docente-ana-silva", "nome": "Ana Exemplo da Silva" },
+        { "pessoaId": "docente-carlos-souza", "nome": "Carlos Modelo de Souza" },
+        { "pessoaId": "discente-joao-pereira", "nome": "João Exemplo Pereira" }
+      ]
+    },
+    "pub-rep-conhecimento-2022": {
+      "id": "pub-rep-conhecimento-2022",
+      "titulo": "Exemplo de estudo em representação do conhecimento com ontologias",
+      "ano": 2022,
+      "tipo": "Artigo em conferência",
+      "referencia": "Silva, A. E.; Mendes, R. F. (2022). Exemplo de estudo em representação do conhecimento com ontologias.",
+      "autores": [
+        { "pessoaId": "docente-ana-silva", "nome": "Ana Exemplo da Silva" },
+        { "pessoaId": null, "nome": "Ricardo Fictício Mendes (Coautor externo)" }
+      ]
+    },
+    "pub-transparencia-2025": {
+      "id": "pub-transparencia-2025",
+      "titulo": "Indicadores abertos para acompanhamento da gestão municipal",
+      "ano": 2025,
+      "tipo": "Artigo em conferência",
+      "referencia": "Souza, C. M.; Oliveira, M. F. (2025). Indicadores abertos para acompanhamento da gestão municipal.",
+      "autores": [
+        { "pessoaId": "docente-carlos-souza", "nome": "Carlos Modelo de Souza" },
+        { "pessoaId": "discente-mariana-oliveira", "nome": "Mariana Fictícia Oliveira" }
+      ]
+    },
+    "pub-prototipo-2025": {
+      "id": "pub-prototipo-2025",
+      "titulo": "Protótipo de aplicação para organização de dados acadêmicos",
+      "ano": 2025,
+      "tipo": "Trabalho acadêmico",
+      "referencia": "Pereira, J. E. (2025). Protótipo de aplicação para organização de dados acadêmicos.",
+      "autores": [
+        { "pessoaId": "discente-joao-pereira", "nome": "João Exemplo Pereira" }
+      ]
+    },
+    "pub-evento-univ-2025": {
+      "id": "pub-evento-univ-2025",
+      "titulo": "Apresentação de trabalho em evento universitário sobre Dados Abertos",
+      "ano": 2025,
+      "tipo": "Resumo expandido",
+      "referencia": "Pereira, J. E.; Silva, A. E. (2025). Apresentação de trabalho em evento universitário sobre Dados Abertos.",
+      "autores": [
+        { "pessoaId": "discente-joao-pereira", "nome": "João Exemplo Pereira" },
+        { "pessoaId": "docente-ana-silva", "nome": "Ana Exemplo da Silva" }
+      ]
+    }
+  },
+  "pessoas": [
+    {
+      "id": "docente-ana-silva",
+      "tipo": "docente",
+      "nome": "Profa. Dra. Ana Exemplo da Silva",
+      "cargo": "Professora Associada",
+      "foto": "foto-exemplo.svg",
+      "unidadeId": "unid-ice",
+      "departamentoId": "dep-computacao",
+      "cursoId": null,
+      "anoIngresso": null,
+      "periodoAtual": null,
+      "email": "ana.exemplo@example.edu",
+      "paginaPessoal": "https://anaexemplo.example.com/",
+      "apresentacao": "Sou professora da área de Computação, com formação em Sistemas de Informação, mestrado em Informática e doutorado em Ciência da Computação. Minha trajetória acadêmica inclui atividades de ensino, pesquisa e orientação de estudantes em temas relacionados à Web Semântica, à Engenharia de Conhecimento e aos Dados Abertos. Tenho experiência em projetos de modelagem e integração de dados, desenvolvimento de aplicações e representação de conhecimento. Atualmente, meus interesses envolvem a publicação e o interligamento de dados acadêmicos e o uso de tecnologias da Web para ampliar o acesso à informação científica.",
+      "formacao": [
+        { "titulo": "Doutorado em Ciência da Computação", "instituicao": "Universidade Exemplo", "ano": "2018" },
+        { "titulo": "Mestrado em Informática", "instituicao": "Universidade Exemplo", "ano": "2012" },
+        { "titulo": "Graduação em Sistemas de Informação", "instituicao": "Universidade Exemplo", "ano": "2009" }
+      ],
+      "areasIds": ["area-web-semantica", "area-eng-conhecimento", "area-dados-abertos"],
+      "disciplinas": ["Web Semântica", "Banco de Dados", "Engenharia de Software"],
+      "projetosParticipacao": [
+        { "projetoId": "proj-dados-abertos", "papel": "Coordenadora" }
+      ],
+      "gruposParticipacao": [
+        { "grupoId": "gp-sistemas-inteligentes", "papel": "Membro pesquisador" }
+      ],
+      "publicacoesIds": ["pub-dados-conectados-2024", "pub-rep-conhecimento-2022", "pub-evento-univ-2025"],
+      "redes": [
+        { "nome": "LinkedIn", "url": "https://www.linkedin.com/" },
+        { "nome": "ORCID", "url": "https://orcid.org/" },
+        { "nome": "Currículo Lattes", "url": "https://lattes.cnpq.br/" },
+        { "nome": "ResearchGate", "url": "https://www.researchgate.net/" }
+      ]
+    },
+    {
+      "id": "docente-carlos-souza",
+      "tipo": "docente",
+      "nome": "Prof. Dr. Carlos Modelo de Souza",
+      "cargo": "Professor Adjunto",
+      "foto": "foto-exemplo.svg",
+      "unidadeId": "unid-ice",
+      "departamentoId": "dep-matematica",
+      "cursoId": null,
+      "anoIngresso": null,
+      "periodoAtual": null,
+      "email": "carlos.modelo@example.edu",
+      "paginaPessoal": "https://carlosmodelo.example.com/",
+      "apresentacao": "Sou docente do Departamento de Matemática e Estatística, atuando em pesquisa aplicada com foco em Ciência de Dados, Inteligência Artificial e Dados Abertos. Desenvolvo projetos interdisciplinares voltados à análise de dados públicos e governamentais, colaborando com pesquisadores de Computação e Ciências Sociais Aplicadas na criação de metodologias reproduzíveis e abertas.",
+      "formacao": [
+        { "titulo": "Doutorado em Estatística Aplicada", "instituicao": "Universidade Exemplo", "ano": "2020" },
+        { "titulo": "Mestrado em Matemática Aplicada", "instituicao": "Universidade Exemplo", "ano": "2015" },
+        { "titulo": "Bacharelado em Estatística", "instituicao": "Universidade Exemplo", "ano": "2012" }
+      ],
+      "areasIds": ["area-ciencia-dados", "area-ia", "area-dados-abertos"],
+      "disciplinas": ["Probabilidade e Estatística", "Introdução à Ciência de Dados", "Aprendizado Estatístico"],
+      "projetosParticipacao": [
+        { "projetoId": "proj-dados-abertos", "papel": "Pesquisador colaborador" },
+        { "projetoId": "proj-observatorio-publico", "papel": "Coordenador" }
+      ],
+      "gruposParticipacao": [
+        { "grupoId": "gp-dados-sociedade", "papel": "Líder de grupo" }
+      ],
+      "publicacoesIds": ["pub-dados-conectados-2024", "pub-transparencia-2025"],
+      "redes": [
+        { "nome": "ORCID", "url": "https://orcid.org/" },
+        { "nome": "Currículo Lattes", "url": "https://lattes.cnpq.br/" },
+        { "nome": "Publons / Web of Science", "url": "https://www.webofscience.com/" }
+      ]
+    },
+    {
+      "id": "discente-joao-pereira",
+      "tipo": "discente",
+      "nome": "João Exemplo Pereira",
+      "cargo": "Discente de Sistemas de Informação",
+      "foto": "foto-exemplo.svg",
+      "unidadeId": "unid-ice",
+      "departamentoId": null,
+      "cursoId": "curso-si",
+      "anoIngresso": "2024",
+      "periodoAtual": "5º período",
+      "email": "joao.exemplo@example.edu",
+      "paginaPessoal": "https://joaoexemplo.example.com/",
+      "apresentacao": "Sou estudante de Sistemas de Informação e tenho interesse em desenvolvimento de aplicações web, tecnologias para organização e compartilhamento de dados e inteligência artificial. Durante a graduação, venho buscando oportunidades para relacionar os conhecimentos das disciplinas a projetos práticos, iniciação científica e monitoria. Tenho experiência introdutória com programação e bancos de dados e pretendo aprofundar minha formação em engenharia de software e ciência de dados.",
+      "formacao": [
+        { "titulo": "Bacharelado em Sistemas de Informação", "instituicao": "Universidade Exemplo", "ano": "Ingresso: 2024 · 5º período" }
+      ],
+      "areasIds": ["area-desenvolvimento-web", "area-dados-abertos", "area-ia"],
+      "disciplinas": [],
+      "projetosParticipacao": [
+        { "projetoId": "proj-dados-abertos", "papel": "Bolsista de Iniciação Científica" },
+        { "projetoId": "proj-monitoria-bd", "papel": "Monitor discente" }
+      ],
+      "gruposParticipacao": [
+        { "grupoId": "gp-sistemas-inteligentes", "papel": "Estudante participante" }
+      ],
+      "publicacoesIds": ["pub-dados-conectados-2024", "pub-prototipo-2025", "pub-evento-univ-2025"],
+      "redes": [
+        { "nome": "LinkedIn", "url": "https://www.linkedin.com/" },
+        { "nome": "ORCID", "url": "https://orcid.org/" },
+        { "nome": "Currículo Lattes", "url": "https://lattes.cnpq.br/" }
+      ]
+    },
+    {
+      "id": "discente-mariana-oliveira",
+      "tipo": "discente",
+      "nome": "Mariana Fictícia Oliveira",
+      "cargo": "Discente de Administração",
+      "foto": "foto-exemplo.svg",
+      "unidadeId": "unid-icsa",
+      "departamentoId": null,
+      "cursoId": "curso-adm",
+      "anoIngresso": "2023",
+      "periodoAtual": "7º período",
+      "email": "mariana.ficticia@example.edu",
+      "paginaPessoal": "https://marianaficticia.example.com/",
+      "apresentacao": "Sou graduanda em Administração no Instituto de Ciências Sociais Aplicadas, com foco em gestão pública, transparência governamental e uso estratégico de dados abertos na tomada de decisão. Participo de projetos interdisciplinares que aproximam a gestão pública da análise de dados e da publicação aberta de informações.",
+      "formacao": [
+        { "titulo": "Bacharelado em Administração", "instituicao": "Universidade Exemplo", "ano": "Ingresso: 2023 · 7º período" }
+      ],
+      "areasIds": ["area-gestao-publica", "area-dados-abertos", "area-ciencia-dados"],
+      "disciplinas": [],
+      "projetosParticipacao": [
+        { "projetoId": "proj-observatorio-publico", "papel": "Estudante pesquisadora" }
+      ],
+      "gruposParticipacao": [
+        { "grupoId": "gp-dados-sociedade", "papel": "Estudante participante" }
+      ],
+      "publicacoesIds": ["pub-transparencia-2025"],
+      "redes": [
+        { "nome": "LinkedIn", "url": "https://www.linkedin.com/" },
+        { "nome": "Currículo Lattes", "url": "https://lattes.cnpq.br/" }
+      ]
+    }
+  ]
+}

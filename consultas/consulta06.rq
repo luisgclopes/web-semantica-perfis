@@ -1,0 +1,18 @@
+PREFIX acad: <https://luisgclopes.github.io/web-semantica-perfis/ontologia#>
+PREFIX res:  <https://luisgclopes.github.io/web-semantica-perfis/recurso/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Pergunta 6: Quais pessoas estão vinculadas a uma unidade acadêmica específica (ICE),
+# independentemente de serem docentes ou discentes?
+SELECT ?nomePessoa ?categoria ?unidade
+WHERE {
+  ?pessoa a ?tipo ;
+          foaf:name ?nomePessoa ;
+          acad:vinculadoAUnidade res:unid-ice .
+  ?tipo rdfs:subClassOf* acad:PessoaAcademica ;
+        rdfs:label ?categoria .
+  FILTER(?tipo != acad:PessoaAcademica)
+  res:unid-ice rdfs:label ?unidade .
+}
+ORDER BY ?categoria ?nomePessoa
